@@ -1,20 +1,365 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vinted Manager"><link rel="manifest" href="manifest.json"><title>Vinted Manager</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Vinted Manager</title>
+<link rel="manifest" href="./manifest.json">
 <style>
-:root{color-scheme:dark;--bg:#0d0e11;--panel:#17191e;--panel2:#20232a;--line:#2c3039;--muted:#9ba2af;--text:#f4f5f7;--lime:#c8f169;--red:#ff7777}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}header{padding:24px 19px 16px;background:linear-gradient(145deg,#1d2224,#111216);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}header small{color:var(--lime);font-weight:800;letter-spacing:2px;font-size:10px}h1{font-size:25px;margin:6px 0 2px;letter-spacing:-.7px}header p{margin:0;color:var(--muted);font-size:12px}.wrap{padding:17px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.stat span,.muted{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:8px}.lime{color:var(--lime)}h2{font-size:18px;margin:22px 0 11px}h3{font-size:15px;margin:0 0 7px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--lime);color:#14170d;font-weight:800;font-size:14px}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#3a2024;color:#ffaaaa}.btn.small{padding:8px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}input,select,textarea{width:100%;padding:12px;background:#101216;border:1px solid var(--line);border-radius:11px;color:var(--text);font:inherit;margin:5px 0 12px}label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.thumb{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font-size:22px}.item .meta{flex:1;min-width:0}.item strong{display:block;font-size:14px}.tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:20px;padding:4px 7px;color:var(--muted);margin-top:5px}.pill{font-size:11px;font-weight:800;color:var(--lime)}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#14161aee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:var(--muted);font-size:10px;display:grid;gap:4px;justify-items:center;min-width:54px}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:var(--lime)}.notice{background:#24251d;border:1px solid #494b32;color:#dce7b9;padding:12px;border-radius:12px;font-size:12px;line-height:1.45}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.result{padding:14px;background:var(--panel2);border-radius:14px;margin-top:10px}.result strong{font-size:18px}.hidden{display:none!important}@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
-</style></head>
+:root{--bg:#0b1120;--panel:#151e30;--panel2:#1d2940;--text:#f4f6fb;--muted:#9ba9bd;--accent:#8b9cff;--green:#57d6a0;--red:#ff7777;--line:#2b3850}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+header{padding:22px 18px 14px;max-width:1100px;margin:auto}
+h1{font-size:25px;margin:0 0 5px}
+header p{color:var(--muted);margin:0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px 15px;max-width:1100px;margin:auto}
+nav button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:11px 13px;border-radius:10px}
+nav button.active{background:var(--accent);color:#101729;border-color:var(--accent);font-weight:bold}
+main{max-width:1100px;margin:auto;padding:10px 15px 40px}
+section{display:none}
+section.active{display:block}
+h2{font-size:21px;margin:12px 0 16px}
+h3{font-size:16px;margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.stat{background:var(--panel2);padding:15px;border-radius:12px}
+.stat small{display:block;color:var(--muted);margin-bottom:8px}
+.stat strong{font-size:23px}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0d1627;color:var(--text);font:inherit}
+textarea{min-height:75px;resize:vertical}
+button{cursor:pointer;font:inherit}
+.action{background:var(--accent);color:#111827;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin-top:12px}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:4px 3px 4px 0}
+.danger{color:#ff9999;border-color:#78444b}
+.muted{color:var(--muted)}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.item{border-top:1px solid var(--line);padding:13px 0}
+.item:first-child{border-top:0}
+.item strong{display:block;margin-bottom:5px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--panel2);padding:5px 8px;border-radius:7px;color:var(--muted);font-size:12px;margin:3px 3px 3px 0}
+img.preview{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;margin-top:10px}
+.result{padding:14px;border-radius:10px;background:var(--panel2);margin-top:13px}
+.result strong{font-size:20px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+small{line-height:1.5}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}}
+</style>
+</head>
 <body>
-<header><small>STREETWEAR RESALE TOOL</small><h1>VINTED MANAGER <span class="lime">.</span></h1><p>Il tuo piccolo centro di controllo per il reselling</p></header>
-<main class="wrap">
-<section id="home" class="page active"><div class="row"><div><div class="muted">PANORAMICA</div><h2 style="margin:4px 0 14px">La tua attività</h2></div><span class="tag">Dati su questo dispositivo</span></div><div class="grid"><div class="stat"><span>Articoli in stock</span><strong id="statStock">0</strong></div><div class="stat"><span>Spesa inventario</span><strong id="statSpend">€0</strong></div><div class="stat"><span>Incassi registrati</span><strong id="statRevenue">€0</strong></div><div class="stat"><span>Profitto realizzato*</span><strong class="lime" id="statProfit">€0</strong></div></div><h2>Azioni rapide</h2><div class="grid"><button class="btn" onclick="show('inventory')">＋ Aggiungi capo</button><button class="btn secondary" onclick="show('deal')">⌕ Valuta un affare</button></div><h2>Ultimi articoli</h2><div id="homeItems" class="card"><div class="empty">Ancora nessun articolo. Aggiungi il primo capo al tuo inventario.</div></div><p class="muted" style="font-size:10px">*Profitto calcolato sugli articoli venduti e registrati, prima di eventuali costi non inseriti.</p></section>
-<section id="inventory" class="page"><div class="row"><div><div class="muted">GESTIONE CAPI</div><h2 style="margin:4px 0 14px">Inventario</h2></div><button class="btn small" onclick="toggle('addForm')">＋ Aggiungi</button></div><div id="addForm" class="card hidden"><h3>Nuovo articolo</h3><label>Nome / modello</label><input id="iName" placeholder="Es. Felpa Nike vintage"><div class="formgrid"><div><label>Categoria</label><select id="iCat"><option>Felpa</option><option>Pantaloni</option><option>T-shirt</option></select></div><div><label>Marca</label><input id="iBrand" placeholder="Nike, vintage..."></div><div><label>Taglia</label><input id="iSize" placeholder="M"></div><div><label>Condizioni</label><select id="iCondition"><option>Ottime</option><option>Buone</option><option>Discrete</option></select></div><div><label>Costo acquisto (€)</label><input id="iCost" type="number" min="0" step="0.01" placeholder="0"></div><div><label>Prezzo pubblicato (€)</label><input id="iAsk" type="number" min="0" step="0.01" placeholder="0"></div></div><label>Note</label><textarea id="iNotes" rows="2" placeholder="Difetti, misure, provenienza..."></textarea><button class="btn" onclick="addItem()">Salva articolo</button></div><div id="inventoryList" class="card"><div class="empty">Nessun capo in inventario.</div></div></section>
-<section id="trends" class="page"><div class="muted">RICERCA IDEE · LISTINO MODIFICABILE</div><h2 style="margin:4px 0 12px">Hot Picks</h2><div class="notice">Questa prima versione non è collegata ai dati di Vinted e non può verificare vendite concluse o aggiornarsi da sola. I prezzi qui sotto sono ipotesi iniziali da confrontare con annunci venduti e condizioni reali: non sono trend verificati in tempo reale.</div><div id="trendList"></div><h2>Aggiungi una tua osservazione</h2><div class="card"><label>Articolo / modello</label><input id="tName" placeholder="Es. T-shirt grafica vintage"><div class="formgrid"><div><label>Acquisto massimo (€)</label><input id="tBuy" type="number" placeholder="0"></div><div><label>Vendita obiettivo (€)</label><input id="tSell" type="number" placeholder="0"></div></div><button class="btn" onclick="addTrend()">Aggiungi alla lista</button></div></section>
-<section id="deal" class="page"><div class="muted">VALUTAZIONE PRE-ACQUISTO</div><h2 style="margin:4px 0 12px">Deal Check</h2><p class="muted">Inserisci i dati dell'annuncio. Il calcolo è una prima analisi economica, non una verifica automatica di autenticità o domanda.</p><div class="card"><label>Che capo hai trovato?</label><input id="dName" placeholder="Es. Pantaloni Carhartt"><div class="formgrid"><div><label>Prezzo richiesto (€)</label><input id="dBuy" type="number" min="0" step="0.01" placeholder="12"></div><div><label>Rivendita realistica (€)</label><input id="dSell" type="number" min="0" step="0.01" placeholder="28"></div><div><label>Altri costi stimati (€)</label><input id="dCosts" type="number" min="0" step="0.01" value="0"></div><div><label>Condizioni</label><select id="dCondition"><option value="1">Ottime</option><option value="0.9">Buone</option><option value="0.75">Discrete</option></select></div></div><label>Dettagli / dubbi</label><textarea id="dNotes" rows="3" placeholder="Modello, taglia, difetti, autenticità, link o dettagli..."></textarea><button class="btn" onclick="checkDeal()">Valuta convenienza</button><div id="dealResult"></div></div><div class="notice" style="margin-top:12px">Per una valutazione più precisa, puoi mandare anche qui in ChatGPT le foto e il link dell'annuncio: posso aiutarti a confrontare modello, condizioni e prezzo, se i dati sono disponibili.</div></section>
-<section id="sales" class="page"><div class="muted">ORDINI E RISULTATI</div><h2 style="margin:4px 0 12px">Vendite</h2><div id="salesList" class="card"><div class="empty">Non hai ancora registrato vendite.</div></div><h2>Backup</h2><div class="card"><p class="muted">Esporta una copia dei tuoi articoli e delle vendite per conservarla o trasferirla.</p><div class="actions"><button class="btn" onclick="backup()">Esporta backup</button><button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Ripristina backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div></div></section>
+<header>
+<h1>Vinted Manager</h1>
+<p>Il tuo piccolo gestionale per il reselling</p>
+</header>
+
+<nav id="nav">
+<button class="active" data-tab="home">Dashboard</button>
+<button data-tab="inventory">Inventario</button>
+<button data-tab="sales">Vendite</button>
+<button data-tab="picks">Hot Picks</button>
+<button data-tab="deal">Deal Check</button>
+<button data-tab="backup">Backup</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<h2>Dashboard</h2>
+<div class="grid">
+<div class="stat"><small>Capitale investito</small><strong id="invested">€0</strong></div>
+<div class="stat"><small>Incassi registrati</small><strong id="revenue">€0</strong></div>
+<div class="stat"><small>Guadagno netto</small><strong id="profit">€0</strong></div>
+<div class="stat"><small>Capi in inventario</small><strong id="stock">0</strong></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>Come sta andando</h3>
+<p id="summary" class="muted">Aggiungi i tuoi primi capi per iniziare.</p>
+</div>
+<div class="card">
+<h3>Consiglio</h3>
+<p class="muted">Prima di acquistare, confronta più annunci simili, controlla le condizioni e considera tutte le spese. Il prezzo di rivendita è una stima, non una garanzia.</p>
+</div>
+</section>
+
+<section id="inventory">
+<h2>Inventario</h2>
+<div class="card">
+<h3>Aggiungi un capo</h3>
+<label>Nome del capo</label><input id="iName" placeholder="Es. Felpa Nike vintage">
+<label>Brand</label><input id="iBrand" placeholder="Es. Nike">
+<label>Categoria</label>
+<select id="iCategory"><option>Felpa</option><option>Pantaloni</option><option>T-shirt</option><option>Altro</option></select>
+<div class="two">
+<div><label>Prezzo di acquisto (€)</label><input id="iCost" type="number" min="0" step=".01" placeholder="0"></div>
+<div><label>Prezzo di vendita previsto (€)</label><input id="iExpected" type="number" min="0" step=".01" placeholder="0"></div>
+</div>
+<label>Note</label><textarea id="iNotes" placeholder="Taglia, condizioni, dettagli..."></textarea>
+<button class="action" onclick="addItem()">Aggiungi all'inventario</button>
+</div>
+<div class="card"><h3>I tuoi capi</h3><div id="inventoryList"></div></div>
+</section>
+
+<section id="sales">
+<h2>Vendite</h2>
+<div class="card">
+<h3>Registra una vendita</h3>
+<label>Capo venduto</label><select id="saleItem"></select>
+<label>Prezzo di vendita effettivo (€)</label><input id="salePrice" type="number" min="0" step=".01" placeholder="0">
+<label>Altri costi della vendita (€)</label><input id="saleCosts" type="number" min="0" step=".01" placeholder="0">
+<button class="action" onclick="addSale()">Registra vendita</button>
+<p class="muted"><small>Inserisci qui eventuali costi a tuo carico non già conteggiati nel prezzo.</small></p>
+</div>
+<div class="card"><h3>Storico vendite</h3><div id="salesList"></div></div>
+</section>
+
+<section id="picks">
+<h2>Hot Picks</h2>
+<div class="card">
+<h3>Le tue opportunità</h3>
+<p class="muted">Aggiungi capi interessanti che trovi su Vinted o altrove. Le stime sono tue: questa funzione non legge automaticamente gli annunci di Vinted.</p>
+<label>Nome del capo</label><input id="pName" placeholder="Es. Felpa Carhartt">
+<div class="two">
+<div><label>Brand</label><input id="pBrand" placeholder="Brand"></div>
+<div><label>Categoria</label><select id="pCategory"><option>Felpa</option><option>Pantaloni</option><option>T-shirt</option></select></div>
+</div>
+<div class="two">
+<div><label>Prezzo massimo d'acquisto (€)</label><input id="pBuy" type="number" min="0" step=".01"></div>
+<div><label>Rivendita stimata (€)</label><input id="pSell" type="number" min="0" step=".01"></div>
+</div>
+<label>Domanda osservata</label>
+<select id="pDemand"><option>Alta</option><option>Media</option><option>Bassa</option><option>Non verificata</option></select>
+<label>Rischio</label>
+<select id="pRisk"><option>Basso</option><option>Medio</option><option>Alto</option></select>
+<label>Note e data del controllo</label><textarea id="pNotes" placeholder="Annunci confrontati, prezzi simili, data..."></textarea>
+<button class="action" onclick="addPick()">Salva opportunità</button>
+</div>
+<div class="card">
+<div class="row"><h3>Lista opportunità</h3><select id="pickSort" onchange="renderPicks()" style="width:auto"><option value="profit">Margine teorico</option><option value="new">Più recenti</option><option value="buy">Prezzo acquisto</option></select></div>
+<div id="picksList"></div>
+</div>
+<div class="card">
+<h3>Spunti da verificare</h3>
+<p class="muted">Queste sono categorie da esplorare, non classifiche aggiornate né garanzie di vendita. Verifica sempre domanda, prezzi e condizioni degli annunci attuali.</p>
+<span class="tag">Felpe vintage</span><span class="tag">Carhartt</span><span class="tag">Nike vintage</span><span class="tag">T-shirt grafiche</span><span class="tag">Pantaloni baggy</span><span class="tag">Adidas vintage</span>
+</div>
+</section>
+
+<section id="deal">
+<h2>Deal Check</h2>
+<div class="card">
+<h3>Valuta un acquisto</h3>
+<p class="muted">Inserisci i dati dell'annuncio. Il calcolo non verifica autenticità, condizioni reali o prezzi di mercato.</p>
+<label>Foto del capo (facoltativa)</label><input id="dPhoto" type="file" accept="image/*" onchange="previewPhoto(event)">
+<img id="photoPreview" class="preview" hidden>
+<label>Nome del capo</label><input id="dName" placeholder="Es. Pantaloni Adidas">
+<div class="two">
+<div><label>Prezzo richiesto (€)</label><input id="dBuy" type="number" min="0" step=".01" placeholder="20"></div>
+<div><label>Rivendita stimata (€)</label><input id="dSell" type="number" min="0" step=".01" placeholder="45"></div>
+</div>
+<div class="two">
+<div><label>Altri costi (€)</label><input id="dCosts" type="number" min="0" step=".01" value="0"></div>
+<div><label>Riserva imprevisti (€)</label><input id="dReserve" type="number" min="0" step=".01" value="2"></div>
+</div>
+<div class="two">
+<div><label>Riduzione stimata per condizioni (%)</label><input id="dCondition" type="number" min="0" max="100" value="0"></div>
+<div><label>Margine minimo desiderato (€)</label><input id="dTarget" type="number" min="0" step=".01" value="10"></div>
+</div>
+<button class="action" onclick="checkDeal()">Analizza convenienza</button>
+<div id="dealResult"></div>
+</div>
+<div class="card">
+<h3>Come funziona il calcolo</h3>
+<p class="muted">Ricavo corretto = rivendita stimata meno la riduzione per condizioni.</p>
+<p class="muted">Profitto stimato = ricavo corretto meno prezzo d'acquisto, altri costi e riserva imprevisti.</p>
+<p class="muted">Prezzo massimo = ricavo corretto meno altri costi, riserva e margine minimo desiderato.</p>
+<p class="muted"><small>Eventuali commissioni, spedizioni o altri oneri vanno inseriti nei costi se sono a tuo carico. Non comprare basandoti soltanto sul risultato del calcolatore.</small></p>
+</div>
+</section>
+
+<section id="backup">
+<h2>Backup e dati</h2>
+<div class="card">
+<h3>Esporta i tuoi dati</h3>
+<p class="muted">Scarica una copia dei tuoi capi, vendite e opportunità.</p>
+<button class="action" onclick="exportData()">Scarica backup</button>
+</div>
+<div class="card">
+<h3>Ripristina un backup</h3>
+<label>Seleziona un file JSON precedentemente esportato</label>
+<input id="importFile" type="file" accept=".json,application/json">
+<button class="action" onclick="importData()">Ripristina backup</button>
+</div>
+<div class="card">
+<h3>Attenzione</h3>
+<p class="muted">I dati sono salvati sul dispositivo e nel browser. Se cancelli i dati del sito o cambi dispositivo potresti perderli: fai periodicamente un backup.</p>
+<button class="secondary danger" onclick="clearData()">Cancella tutti i dati</button>
+</div>
+</section>
 </main>
-<nav class="nav"><button class="active" data-page="home" onclick="show('home')"><b>⌂</b>Home</button><button data-page="inventory" onclick="show('inventory')"><b>▤</b>Inventario</button><button data-page="trends" onclick="show('trends')"><b>↗</b>Hot Picks</button><button data-page="deal" onclick="show('deal')"><b>⌕</b>Deal Check</button><button data-page="sales" onclick="show('sales')"><b>€</b>Vendite</button></nav>
+
 <script>
-const KEY='vm_data_v1';let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[],"trends":[]}');const seed=[['Felpa Nike vintage',8,19,'Felpa'],['T-shirt grafica vintage/Y2K',4,13,'T-shirt'],['Jeans Levi’s baggy',8,21,'Pantaloni'],['Pantaloni Carhartt',12,28,'Pantaloni'],['Felpa Adidas vintage',8,19,'Felpa']];if(!db.trends.length)db.trends=seed.map((x,i)=>({id:'s'+i,name:x[0],buy:x[1],sell:x[2],cat:x[3],seed:true}));function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}function euro(n){return '€'+Number(n||0).toFixed(2).replace('.',',')}function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);render()}function toggle(id){document.getElementById(id).classList.toggle('hidden')}function addItem(){let name=iName.value.trim(),cost=+iCost.value,ask=+iAsk.value;if(!name||!iCost.value){alert('Inserisci almeno nome e costo.');return}db.items.unshift({id:Date.now(),name,cat:iCat.value,brand:iBrand.value,size:iSize.value,condition:iCondition.value,cost,ask,notes:iNotes.value,status:'In stock'});['iName','iBrand','iSize','iCost','iAsk','iNotes'].forEach(id=>document.getElementById(id).value='');addForm.classList.add('hidden');save()}function delItem(id){if(confirm('Eliminare questo articolo?')){db.items=db.items.filter(x=>x.id!==id);save()}}function sellItem(id){let x=db.items.find(i=>i.id===id);if(!x)return;let p=prompt('A quanto lo hai venduto? (€)',x.ask||'');if(p===null||p===''||!Number.isFinite(+p))return;let costs=prompt('Altri costi (€)', '0');db.sales.unshift({id:Date.now(),name:x.name,cost:x.cost,price:+p,costs:+costs||0,date:new Date().toISOString().slice(0,10)});db.items=db.items.filter(i=>i.id!==id);save()}function addTrend(){let name=tName.value.trim();if(!name)return;db.trends.unshift({id:Date.now(),name,buy:+tBuy.value||0,sell:+tSell.value||0,cat:'Personalizzato'});tName.value=tBuy.value=tSell.value='';save()}function checkDeal(){let buy=+dBuy.value,sell=+dSell.value,costs=+dCosts.value||0,cond=+dCondition.value;if(!dBuy.value||!dSell.value||buy<0||sell<0){alert('Inserisci prezzo richiesto e rivendita stimata.');return}let net=sell-buy-costs,margin=buy?net/buy*100:0,adj=sell*cond-buy-costs;let verdict=adj>=buy*.5?'POTENZIALMENTE INTERESSANTE':adj>0?'TRATTA SUL PREZZO':'LASCIA PERDERE';let max=Math.max(0,sell*cond-costs-Math.max(4,sell*.25));dealResult.innerHTML=`<div class="result"><span class="muted">VALUTAZIONE INDICATIVA</span><h3 style="margin-top:7px;color:var(--lime)">${verdict}</h3><strong>${euro(adj)}</strong><div class="muted">Margine stimato dopo i costi inseriti e una riduzione prudenziale per le condizioni.</div><p>Prezzo massimo d'acquisto suggerito: <b>${euro(max)}</b></p><p>Margine semplice prima dell'aggiustamento: <b>${euro(net)}</b> (${margin.toFixed(0)}%)</p><p class="muted">Non valuta domanda reale, autenticità o tempi di vendita. Verifica il modello e confronta prezzi di vendite concluse prima di acquistare.</p></div>`}function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='vinted-manager-backup.json';a.click();URL.revokeObjectURL(u)}function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.items)||!Array.isArray(x.sales)||!Array.isArray(x.trends))throw 0;db=x;save();alert('Backup ripristinato.')}catch{alert('File di backup non valido.')}};r.readAsText(f)}function render(){statStock.textContent=db.items.length;statSpend.textContent=euro(db.items.reduce((s,x)=>s+x.cost,0));statRevenue.textContent=euro(db.sales.reduce((s,x)=>s+x.price,0));statProfit.textContent=euro(db.sales.reduce((s,x)=>s+x.price-x.cost-x.costs,0));let itemHtml=x=>`<div class="item"><div class="thumb">${x.cat==='Felpa'?'🧥':x.cat==='Pantaloni'?'👖':'👕'}</div><div class="meta"><strong>${esc(x.name)}</strong><span class="muted">${esc(x.brand||x.cat)} · ${esc(x.size||'Taglia n/d')} · costo ${euro(x.cost)}</span><br><span class="tag">${esc(x.status||'In stock')}</span></div><div style="text-align:right"><b>${euro(x.ask)}</b><div class="actions"><button class="btn small" onclick="sellItem(${x.id})">Venduto</button><button class="btn small danger" onclick="delItem(${x.id})">×</button></div></div></div>`;inventoryList.innerHTML=db.items.length?db.items.map(itemHtml).join(''):'<div class="empty">Nessun capo in inventario.</div>';homeItems.innerHTML=db.items.length?db.items.slice(0,3).map(itemHtml).join(''):'<div class="empty">Ancora nessun articolo. Aggiungi il primo capo al tuo inventario.</div>';trendList.innerHTML=db.trends.map(t=>`<div class="card" style="margin:10px 0"><div class="row"><div><h3>${esc(t.name)}</h3><span class="tag">${esc(t.cat||'Streetwear')}</span></div><span class="pill">${t.seed?'STIMA INIZIALE':'TUO INSERIMENTO'}</span></div><div class="grid" style="margin-top:12px"><div><span class="muted">ACQUISTO MAX</span><h3>${euro(t.buy)}</h3></div><div><span class="muted">VENDITA OBIETTIVO</span><h3>${euro(t.sell)}</h3></div></div><span class="muted">Differenza lorda teorica: ${euro(t.sell-t.buy)} · non è profitto garantito</span></div>`).join('');salesList.innerHTML=db.sales.length?db.sales.map(s=>`<div class="item"><div class="thumb">✓</div><div class="meta"><strong>${esc(s.name)}</strong><span class="muted">${s.date} · costo ${euro(s.cost)}</span></div><div><b>${euro(s.price)}</b><div class="pill">${euro(s.price-s.cost-s.costs)}</div></div></div>`).join(''):'<div class="empty">Non hai ancora registrato vendite.</div>'}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const KEY='vm_data_v1';
+const emptyData=()=>({items:[],sales:[],picks:[]});
+function loadData(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(KEY));
+  if(!raw||typeof raw!=='object')return emptyData();
+  return {
+   items:Array.isArray(raw.items)?raw.items:(Array.isArray(raw.inventory)?raw.inventory:[]),
+   sales:Array.isArray(raw.sales)?raw.sales:[],
+   picks:Array.isArray(raw.picks)?raw.picks:[]
+  };
+ }catch(e){return emptyData()}
+}
+let data=loadData();
+const money=n=>'€'+(Number(n)||0).toFixed(2).replace('.',',');
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const val=id=>document.getElementById(id).value.trim();
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function go(tab){
+ document.querySelectorAll('main section').forEach(x=>x.classList.toggle('active',x.id===tab));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+function addItem(){
+ const name=val('iName'),cost=num('iCost'),expected=num('iExpected');
+ if(!name||!document.getElementById('iCost').value){alert('Inserisci almeno nome e prezzo di acquisto.');return}
+ data.items.push({id:makeId(),name,brand:val('iBrand'),category:val('iCategory'),cost,expected,notes:val('iNotes'),date:new Date().toISOString(),sold:false});
+ ['iName','iBrand','iCost','iExpected','iNotes'].forEach(id=>document.getElementById(id).value='');
+ save();
+}
+function deleteItem(id){
+ if(!confirm('Eliminare questo capo?'))return;
+ data.items=data.items.filter(x=>x.id!==id);save();
+}
+function addSale(){
+ const id=val('saleItem'),item=data.items.find(x=>x.id===id);
+ if(!item){alert('Non ci sono capi disponibili da vendere.');return}
+ const price=num('salePrice'),costs=num('saleCosts');
+ if(!document.getElementById('salePrice').value){alert('Inserisci il prezzo di vendita.');return}
+ data.sales.push({id:makeId(),itemId:id,name:item.name,price,costs,buy:item.cost,date:new Date().toISOString()});
+ item.sold=true;
+ document.getElementById('salePrice').value='';
+ document.getElementById('saleCosts').value='';
+ save();
+}
+function deleteSale(id){
+ if(!confirm('Eliminare questa vendita?'))return;
+ const sale=data.sales.find(x=>x.id===id);
+ if(sale){const item=data.items.find(x=>x.id===sale.itemId);if(item)item.sold=false}
+ data.sales=data.sales.filter(x=>x.id!==id);save();
+}
+function addPick(){
+ const name=val('pName');
+ if(!name){alert('Inserisci il nome del capo.');return}
+ data.picks.push({id:makeId(),name,brand:val('pBrand'),category:val('pCategory'),buy:num('pBuy'),sell:num('pSell'),demand:val('pDemand'),risk:val('pRisk'),notes:val('pNotes'),date:new Date().toISOString()});
+ ['pName','pBrand','pBuy','pSell','pNotes'].forEach(id=>document.getElementById(id).value='');
+ save();
+}
+function deletePick(id){
+ if(!confirm('Eliminare questa opportunità?'))return;
+ data.picks=data.picks.filter(x=>x.id!==id);save();
+}
+function usePick(id){
+ const p=data.picks.find(x=>x.id===id);if(!p)return;
+ document.getElementById('dName').value=p.name;
+ document.getElementById('dBuy').value=p.buy;
+ document.getElementById('dSell').value=p.sell;
+ go('deal');
+}
+function render(){
+ const invested=data.items.reduce((s,x)=>s+(Number(x.cost)||0),0);
+ const revenue=data.sales.reduce((s,x)=>s+(Number(x.price)||0),0);
+ const costs=data.sales.reduce((s,x)=>s+(Number(x.costs)||0),0);
+ const soldCost=data.sales.reduce((s,x)=>s+(Number(x.buy)||0),0);
+ const profit=revenue-costs-soldCost;
+ document.getElementById('invested').textContent=money(invested);
+ document.getElementById('revenue').textContent=money(revenue);
+ document.getElementById('profit').textContent=money(profit);
+ document.getElementById('profit').className=profit>=0?'good':'bad';
+ document.getElementById('stock').textContent=data.items.filter(x=>!x.sold).length;
+ document.getElementById('summary').textContent=data.sales.length?
+ 'Hai registrato '+data.sales.length+' vendite. Il risultato delle vendite registrate è '+money(profit)+'.':
+ 'Non hai ancora registrato vendite. Aggiungi i capi che acquisti e registra le vendite quando concludi.';
+ renderInventory();renderSales();renderPicks();renderSaleOptions();
+}
+function renderInventory(){
+ const el=document.getElementById('inventoryList');
+ if(!data.items.length){el.innerHTML='<p class="muted">Non hai ancora aggiunto capi.</p>';return}
+ el.innerHTML=data.items.slice().reverse().map(x=>`<div class="item"><div class="row"><strong>${safe(x.name)}</strong><span class="tag">${x.sold?'Venduto':'Disponibile'}</span></div><p class="muted">${safe(x.brand)} · ${safe(x.category)}</p><p>Acquisto: <b>${money(x.cost)}</b> · Rivendita prevista: <b>${money(x.expected)}</b></p>${x.notes?`<p class="muted">${safe(x.notes)}</p>`:''}<button class="secondary danger" onclick="deleteItem('${x.id}')">Elimina</button></div>`).join('');
+}
+function renderSales(){
+ const el=document.getElementById('salesList');
+ if(!data.sales.length){el.innerHTML='<p class="muted">Nessuna vendita registrata.</p>';return}
+ el.innerHTML=data.sales.slice().reverse().map(x=>`<div class="item"><strong>${safe(x.name)}</strong><p>Incasso ${money(x.price)} · Costi ${money(x.costs)} · Acquisto ${money(x.buy)}</p><p class="${x.price-x.costs-x.buy>=0?'good':'bad'}">Risultato: ${money(x.price-x.costs-x.buy)}</p><small class="muted">${new Date(x.date).toLocaleDateString('it-IT')}</small><br><button class="secondary danger" onclick="deleteSale('${x.id}')">Elimina vendita</button></div>`).join('');
+}
+function renderSaleOptions(){
+ const el=document.getElementById('saleItem'),old=el.value;
+ const available=data.items.filter(x=>!x.sold);
+ el.innerHTML=available.map(x=>`<option value="${x.id}">${safe(x.name)} — ${money(x.cost)}</option>`).join('');
+ if(available.some(x=>x.id===old))el.value=old;
+ if(!available.length)el.innerHTML='<option value="">Nessun capo disponibile</option>';
+}
+function renderPicks(){
+ const el=document.getElementById('picksList');
+ if(!data.picks.length){el.innerHTML='<p class="muted">Non hai ancora salvato opportunità.</p>';return}
+ const sort=document.getElementById('pickSort').value;
+ const list=data.picks.slice().sort((a,b)=>sort==='new'?new Date(b.date)-new Date(a.date):sort==='buy'?a.buy-b.buy:(b.sell-b.buy)-(a.sell-a.buy));
+ el.innerHTML=list.map(x=>`<div class="item"><div class="row"><strong>${safe(x.name)}</strong><span class="tag">Rischio ${safe(x.risk)}</span></div><p class="muted">${safe(x.brand)} · ${safe(x.category)} · Domanda: ${safe(x.demand)}</p><p>Acquisto max: <b>${money(x.buy)}</b> · Rivendita stimata: <b>${money(x.sell)}</b></p><p>Margine lordo teorico: <b>${money(x.sell-x.buy)}</b></p>${x.notes?`<p class="muted">${safe(x.notes)}</p>`:''}<small class="muted">Inserito il ${new Date(x.date).toLocaleDateString('it-IT')}</small><br><button class="secondary" onclick="usePick('${x.id}')">Apri nel Deal Check</button><button class="secondary danger" onclick="deletePick('${x.id}')">Elimina</button></div>`).join('');
+}
+function checkDeal(){
+ const name=val('dName'),buy=num('dBuy'),sell=num('dSell'),costs=num('dCosts'),reserve=num('dReserve'),target=num('dTarget'),condition=Math.min(100,num('dCondition'));
+ if(!document.getElementById('dBuy').value||!document.getElementById('dSell').value){alert('Inserisci prezzo richiesto e rivendita stimata.');return}
+ if(condition>100){alert('La riduzione per condizioni non può superare il 100%.');return}
+ const adjusted=sell*(1-condition/100);
+ const profit=adjusted-buy-costs-reserve;
+ const maxBuy=adjusted-costs-reserve-target;
+ let verdict,description,cls;
+ if(maxBuy<=0||profit<0){verdict='SKIP';description='Il margine non è sufficiente con questi dati.';cls='bad'}
+ else if(buy<=maxBuy){verdict='COMPRA';description='Il prezzo rientra nel tuo limite. Verifica comunque il capo.';cls='good'}
+ else{verdict='TRATTA';description='Prova a negoziare fino al prezzo massimo indicato.';cls=''}
+ document.getElementById('dealResult').innerHTML=`<div class="result"><span class="tag">Risultato per ${safe(name||'questo capo')}</span><h3 class="${cls}">${verdict}</h3><p>${description}</p><hr><p>Ricavo corretto stimato: <b>${money(adjusted)}</b></p><p>Profitto stimato al prezzo richiesto: <b class="${profit>=0?'good':'bad'}">${money(profit)}</b></p><p>Prezzo massimo d'acquisto: <b>${money(Math.max(0,maxBuy))}</b></p><p class="muted"><small>Calcolo indicativo basato esclusivamente sui dati inseriti. Non è una previsione di vendita.</small></p></div>`;
+}
+function previewPhoto(event){
+ const file=event.target.files&&event.target.files[0],img=document.getElementById('photoPreview');
+ if(!file){img.hidden=true;return}
+ if(!file.type.startsWith('image/')){alert('Seleziona un file immagine.');return}
+ const reader=new FileReader();
+ reader.onload=()=>{img.src=reader.result;img.hidden=false};
+ reader.readAsDataURL(file);
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='vinted-manager-backup.json';a.click();URL.revokeObjectURL(url);
+}
+function importData(){
+ const file=document.getElementById('importFile').files[0];
+ if(!file){alert('Seleziona prima un file.');return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const obj=JSON.parse(reader.result);
+   if(!obj||!Array.isArray(obj.items)||!Array.isArray(obj.sales)||!Array.isArray(obj.picks))throw new Error();
+   if(!confirm('Il ripristino sostituirà i dati attuali. Hai un backup dei dati attuali?'))return;
+   data=obj;save();alert('Backup ripristinato.');
+  }catch(e){alert('File non valido o backup non riconosciuto.')}
+ };
+ reader.readAsText(file);
+}
+function clearData(){
+ if(!confirm('Vuoi davvero cancellare tutti i capi, le vendite e le opportunità? Questa operazione non si può annullare.'))return;
+ if(!confirm('Ultima conferma: hai già scaricato un backup?'))return;
+ data=emptyData();save();
+}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
